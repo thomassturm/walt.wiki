@@ -6,7 +6,7 @@ Here is a small step-by-step tutorial to get from an empty project directory to 
 ## Prerequisites: node 8+ and npm
 There are many different ways you could install these and manage the rapidly changing versions. I personally recommend installing n (https://github.com/tj/n) as a node version manager.
 
-## create directories
+## Create Directories
 In a new empty folder create a simple folder structure for your new project:
 * dist
 * src
