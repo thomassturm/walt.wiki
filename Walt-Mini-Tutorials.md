@@ -14,10 +14,12 @@ In a new empty folder create a simple folder structure for your new project:
 
 ## Create a package.json file
 `npm init -y`
+
 This will create a new package.json file. npm will prefill it with the most useful default values.
 
 ## Install Webpack
 `npm install --save-dev webpack`
+
 While it is possible to create a Walt project without Webpack, this will make your life much easier. Walt comes with a Webpack loader that makes regular recompilation a breeze.
 
 ## Install the Walt compiler and Webpack loader
@@ -25,70 +27,75 @@ While it is possible to create a Walt project without Webpack, this will make yo
 
 ## Webpack Configuration
 Create a new file in your project folder and save it as webpack.config.js
-`const path = require('path');`
 
-`resolve: {`
-  `extensions: [".walt"]`
-`}`
-
-`module.exports = {`
-	`module: {`
-		`rules: [`
-			`{ test: /\.walt$/, use: 'walt-loader' }`
-		`]`
-	`},`
-	`entry: './src/index.js',`
-	`output: {`
-		`filename: 'bundle.js',`
-		`path: path.resolve(__dirname, 'dist')`
-	`}`
-`};`
+	const path = require('path');
+	resolve: {
+	  extensions: [".walt"]
+	}
+	module.exports = {
+	  module: {
+		rules: [
+		  { test: /\.walt$/, use: 'walt-loader' }
+		]
+	  },
+	  entry: './src/index.js',
+	  output: {
+		filename: 'bundle.js',
+		path: path.resolve(__dirname, 'dist')
+	  }
+	};
 
 
 ## Create the landing page
 Create a new file in your project folder and save it as index.html
-`<html>`
-	`<head>`
-		`<title>Getting Started</title>`
-	`</head>`
-	`<body>`
-		`<script src="dist/bundle.js"></script>`
-	`</body>`
-`</html>`
+
+	<html>
+	  <head>
+		<title>Getting Started</title>
+	  </head>
+	  <body>
+		<script src="dist/bundle.js"></script>
+	  </body>
+	</html>
 
 ## Add the JavaScript scaffolding
 Create a new file in the src folder of your project and save it as index.js
-`import makeCounter from './walt/counter.walt';`
 
-`makeCounter().then(wasmModule => {`
-  `console.log(wasmModule.instance.exports.increment()); // 1`
-  `console.log(wasmModule.instance.exports.increment()); // 2`
-  `console.log(wasmModule.instance.exports.decrement()); // 1`
-`});`
+	import makeCounter from './walt/counter.walt';
+
+	makeCounter().then(wasmModule => {
+	  console.log(wasmModule.instance.exports.increment()); // 1
+	  console.log(wasmModule.instance.exports.increment()); // 2
+	  console.log(wasmModule.instance.exports.decrement()); // 1
+	});
 
 ## Add a Walt file
 Create a new file in the src/walt folder of your project and save it as counter.walt
-`let counter: i32 = 0;`
 
-`export function decrement(): i32 {`
-  `counter -= 1;`
-  `return counter;`
-`}`
+	let counter: i32 = 0;
 
-`export function increment(): i32 {`
-  `counter += 1;`
-  `return counter;`
-`}`
+	export function decrement(): i32 {
+	  counter -= 1;
+	  return counter;
+	}
+
+	export function increment(): i32 {
+	  counter += 1;
+	  return counter;
+	}
 
 This would probably also be a good time to register ".walt" files in your OS to open with your favorite editor.
 
 ## Build the project
 We are using Webpack to create the bundle.js file in the dist folder
+
 `npx webpack --config webpack.config.js`
 
 ## Load your results
 When you open index.html in a browser it will load the bundle.js and execute it. Open the JavaScript console and you should see
-1
-2
-1
+
+    1
+    2
+    1
+
 Congratulations! You just ran your first WebAssembly script!
